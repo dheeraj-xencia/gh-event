@@ -11,6 +11,9 @@ describe('MainContent', () => {
     expect(screen.getByRole('button')).toBeInTheDocument();
   });
 
+  // test for help area visibility
+  // My test will check if the help area becomes visible after clicking the button
+
   it('should show the help area after clicking the button', async () => {
     render(<MainContent />);
 
