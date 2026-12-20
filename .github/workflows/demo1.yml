@@ -2,7 +2,20 @@ name: Events Demo 1
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize]
+    branches:
+      - master
+      - 'dev-*'
+      - 'feat/**'
   workflow_dispatch:
+  push:
+    branches:
+      - master
+      - 'dev-*' #dev-new, dev-feature, etc.
+      - 'feat/**' #feat/new, feat/new/feature, etc.
+    paths:
+      - '**/*.js'
+      - '**/*.jsx'
+      - '.github/workflows/**'
 jobs:
   deploy:
     runs-on: ubuntu-latest
